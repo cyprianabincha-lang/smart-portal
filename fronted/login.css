@@ -1,0 +1,173 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* FULL PAGE CENTERING WITH GRADIENT BACKGROUND */
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  /* Background image with gradient overlay */
+  background-image: linear-gradient(135deg, rgba(102, 126, 234, 0.8) 0%, rgba(118, 75, 162, 0.8) 100%), url("background.jpeg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* CENTER MAIN CONTENT */
+main {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+/* FORM CONTAINER - CARD STYLE */
+#loginForm,
+#signupForm {
+  width: 100%;
+  max-width: 420px;
+  background: white;
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* FORM TITLE */
+#loginForm::before,
+#signupForm::before {
+  content: 'Login';
+  display: block;
+  text-align: center;
+  font-size: 28px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+#signupForm::before {
+  content: 'Sign Up';
+}
+
+/* LABEL STYLING */
+#signupForm label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #555;
+  margin-bottom: 5px;
+  margin-top: 10px;
+}
+
+/* LARGE INPUT FIELDS */
+#loginForm input,
+#signupForm input {
+  width: 100%;
+  padding: 16px 18px;
+  font-size: 16px;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  outline: none;
+  transition: all 0.3s ease;
+  background: #f8f9fa;
+}
+
+/* INPUT FOCUS EFFECT */
+#loginForm input:focus,
+#signupForm input:focus {
+  border-color: #667eea;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+/* INPUT PLACEHOLDER STYLING */
+#loginForm input::placeholder,
+#signupForm input::placeholder {
+  color: #999;
+  font-size: 15px;
+}
+
+/* LARGE BUTTON */
+#loginForm button,
+#signupForm button {
+  width: 100%;
+  padding: 16px;
+  font-size: 18px;
+  font-weight: 600;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* BUTTON HOVER EFFECT */
+#loginForm button:hover,
+#signupForm button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+}
+
+/* BUTTON ACTIVE STATE */
+#loginForm button:active,
+#signupForm button:active {
+  transform: translateY(0);
+}
+
+/* LINK STYLES (for forgot password, etc.) */
+.form-footer {
+  text-align: center;
+  margin-top: 15px;
+  font-size: 14px;
+  color: #666;
+}
+
+.form-footer a {
+  color: #667eea;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.form-footer a:hover {
+  text-decoration: underline;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 480px) {
+  #loginForm,
+  #signupForm {
+    padding: 30px 25px;
+    max-width: 100%;
+  }
+
+  #loginForm::before,
+  #signupForm::before {
+    font-size: 24px;
+  }
+
+  #loginForm input,
+  #signupForm input {
+    padding: 14px 16px;
+    font-size: 15px;
+  }
+
+  #loginForm button,
+  #signupForm button {
+    padding: 14px;
+    font-size: 16px;
+  }
+}

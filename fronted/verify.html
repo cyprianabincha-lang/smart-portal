@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Code</title>
+    <style>
+        /* Message box styling */
+        #messageBox {
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-size: 14px;
+            text-align: center;
+            display: none;
+            transition: all 0.3s ease;
+        }
+
+        #messageBox.error {
+            background-color: #ffe6e6;
+            color: #d63031;
+            border: 1px solid #d63031;
+            display: block;
+        }
+
+        #messageBox.success {
+            background-color: #e6ffe6;
+            color: #00b894;
+            border: 1px solid #00b894;
+            display: block;
+        }
+
+        /* Verification code input styling */
+        .code-input-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .code-input {
+            width: 50px;
+            height: 60px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            outline: none;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+
+        .code-input:focus {
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        /* Style each input */
+        .code-input:nth-child(1):focus {
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+        }
+
+        /* Resend code link */
+        .resend-code {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .resend-code a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .resend-code a:hover {
+            text-decoration: underline;
+        }
+
+        .resend-code a.disabled {
+            color: #999;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        /* Email display */
+        .email-display {
+            text-align: center;
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .email-display strong {
+            color: #333;
+        }
+
+        /* Form adjustments for verification */
+        #verifyForm {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        #verifyForm h2 {
+            text-align: center;
+            font-size: 24px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        #verifyForm p {
+            text-align: center;
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        #verifyForm button {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        /* Back to login link */
+        .back-to-login {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        .back-to-login a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .back-to-login a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <form id="verifyForm">
+            <!-- Message Box for feedback -->
+            <div id="messageBox"></div>
+
+            <h2>Verification Code</h2>
+            
+            <div class="email-display">
+                Enter the 6-digit code sent to <strong id="userEmail">your email</strong>
+            </div>
+
+            <p>We've sent a verification code to your email address. Please enter it below to complete your login.</p>
+
+            <!-- 6-digit code input -->
+            <div class="code-input-container">
+                <input type="text" class="code-input" maxlength="1" data-index="0" aria-label="Digit 1" inputmode="numeric" pattern="[0-9]">
+                <input type="text" class="code-input" maxlength="1" data-index="1" aria-label="Digit 2" inputmode="numeric" pattern="[0-9]">
+                <input type="text" class="code-input" maxlength="1" data-index="2" aria-label="Digit 3" inputmode="numeric" pattern="[0-9]">
+                <input type="text" class="code-input" maxlength="1" data-index="3" aria-label="Digit 4" inputmode="numeric" pattern="[0-9]">
+                <input type="text" class="code-input" maxlength="1" data-index="4" aria-label="Digit 5" inputmode="numeric" pattern="[0-9]">
+                <input type="text" class="code-input" maxlength="1" data-index="5" aria-label="Digit 6" inputmode="numeric" pattern="[0-9]">
+            </div>
+
+            <button type="submit">Verify & Login</button>
+
+            <div class="resend-code">
+                <p>Didn't receive the code? <a id="resendLink" href="#">Resend Code</a></p>
+                <p id="resendTimer" style="display: none; color: #999;">Wait <span id="timerCount">30</span> seconds before resending</p>
+            </div>
+
+            <div class="back-to-login">
+                <a href="login.html">← Back to Login</a>
+            </div>
+        </form>
+    </main>
+
+    <script src="verify.js" defer></script>
+    <link rel="stylesheet" href="login.css">
+</body>
+</html>

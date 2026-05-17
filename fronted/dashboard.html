@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"> <!-- Defines character encoding -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Makes site responsive -->
+  <title>Dashboard</title> <!-- Title shown in browser tab -->
+
+  <!-- Link to your CSS file -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+ <main>
+
+  <!-- Welcome -->
+  <h1 id="welcome">Welcome</h1>
+
+  <!-- DASHBOARD BOXES -->
+  <section class="dashboard">
+
+    <div class="box">
+      <h3>Profile</h3>
+      <p>View and edit your personal information.</p>
+      <button>Open</button>
+    </div>
+
+    <div class="box">
+      <h3>Exams</h3>
+      <p>Check upcoming exams and results.</p>
+      <button>Open</button>
+    </div>
+
+    <div class="box">
+      <h3>Notes</h3>
+      <p>Access your study materials and notes.</p>
+      <button>Open</button>
+    </div>
+
+    <div class="box">
+      <h3>Timetable</h3>
+      <p>View your class schedule.</p>
+      <button>Open</button>
+    </div>
+
+    <div class="box">
+      <h3>Diary</h3>
+      <p>Track your daily academic activities.</p>
+      <button>Open</button>
+    </div>
+
+  </section>
+
+  <!-- TASK MANAGER (keep it below) -->
+  <section class="tasks">
+    <h2>My Tasks</h2>
+
+    <input type="text" id="taskInput" placeholder="Enter a new task">
+    <button id="addTaskBtn">Add Task</button>
+
+    <input type="text" id="searchInput" placeholder="Search tasks">
+
+    <ul id="taskList"></ul>
+  </section>
+<button id="logoutBtn">Logout</button>
+</main>
+  <script src="dashboard.js" defer></script>
+
+</body>
+</html>
